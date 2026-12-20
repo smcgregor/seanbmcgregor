@@ -19,7 +19,7 @@ interface Props {
 }
 
 export default function AuthorLayout({ children, content, cv }: Props) {
-  const { name, avatar, occupation, company, email, twitter, linkedin, github, about } = content
+  const { name, avatar, occupation, company, twitter, linkedin, github, about } = content
 
   const chapters = cv
     .filter((entry) => entry.path.includes('Chapters'))
@@ -55,7 +55,7 @@ export default function AuthorLayout({ children, content, cv }: Props) {
             <div className="text-gray-500 dark:text-gray-400">{occupation}</div>
             <div className="text-gray-500 dark:text-gray-400">{company}</div>
             <div className="flex space-x-3 pt-6">
-              <SocialIcon kind="mail" href={`mailto:${email}`} />
+              <SocialIcon kind="mail" href="/contact" />
               <SocialIcon kind="github" href={github} />
               <SocialIcon kind="linkedin" href={linkedin} />
               <SocialIcon kind="twitter" href={twitter} />
