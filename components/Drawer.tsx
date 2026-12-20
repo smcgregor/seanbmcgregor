@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Dialog } from '@headlessui/react'
 import { ReactIconInline } from 'components/Icons'
 import { MDXLayoutRenderer } from 'pliny/mdx-components'
@@ -92,8 +92,52 @@ function tableRow(title, val) {
   )
 }
 
+// The URL anchor for a CV entry, derived from its file path:
+// data/cv/Papers/NeurIPS25BenchRisk.mdx -> "papers-neurips25benchrisk"
+function entryAnchor(entry) {
+  const source = entry.slug || entry.path || entry.title || ''
+  return source
+    .replace(/^cv\//, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9_-]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+}
+
+function currentAnchor() {
+  const raw = window.location.hash.slice(1)
+  try {
+    return decodeURIComponent(raw)
+  } catch {
+    return raw
+  }
+}
+
 export default function Entry({ entry, service = false }) {
   const [open, setOpen] = useState(false)
+  // True when the anchor's history entry was added by clicking this item,
+  // so that closing the drawer can simply step back to the entry before it.
+  const pushedAnchor = useRef(false)
+  const anchor = entryAnchor(entry)
+
+  // Open the drawer whenever the URL anchor names this entry: on page load,
+  // and when the anchor changes (in-page links, back/forward navigation).
+  useEffect(() => {
+    const syncWithAnchor = () => {
+      const targeted = currentAnchor() === anchor
+      setOpen(targeted)
+      if (!targeted) {
+        pushedAnchor.current = false
+      }
+    }
+
+    syncWithAnchor()
+    window.addEventListener('hashchange', syncWithAnchor)
+    window.addEventListener('popstate', syncWithAnchor)
+    return () => {
+      window.removeEventListener('hashchange', syncWithAnchor)
+      window.removeEventListener('popstate', syncWithAnchor)
+    }
+  }, [anchor])
 
   const { title, citation, venue, draft, year, authors, highlight } = entry
 
@@ -101,18 +145,41 @@ export default function Entry({ entry, service = false }) {
     return <></>
   }
 
+  const openEntry = () => {
+    if (currentAnchor() !== anchor) {
+      // pushState sets the anchor without scrolling the page.
+      window.history.pushState(null, '', `#${anchor}`)
+      pushedAnchor.current = true
+    }
+    setOpen(true)
+  }
+
+  const closeEntry = () => {
+    setOpen(false)
+    if (currentAnchor() !== anchor) {
+      return
+    }
+    if (pushedAnchor.current) {
+      pushedAnchor.current = false
+      window.history.back()
+    } else {
+      // Arrived by a direct link: clear the anchor in place.
+      window.history.replaceState(null, '', window.location.pathname + window.location.search)
+    }
+  }
+
   const cite = service ? year + ':  ' + title : citation
 
   return (
-    <li className="w-full">
+    <li id={anchor} className="w-full">
       <button
-        onClick={() => setOpen(true)}
+        onClick={openEntry}
         className="zoom flex w-full rounded bg-transparent px-4 py-2 text-left font-bold text-pink-500 hover:bg-gray-500 hover:bg-opacity-20 hover:text-pink-400"
       >
         {highlight ? <ReactIconInline size={25} i="FaStar" /> : <></>}
         {cite}
       </button>
-      <Dialog open={open} onClose={setOpen} className="relative z-10">
+      <Dialog open={open} onClose={closeEntry} className="relative z-10">
         <div className="fixed inset-0" />
 
         <div className="fixed inset-0 overflow-hidden">
@@ -132,7 +199,7 @@ export default function Entry({ entry, service = false }) {
                             <div className="ml-3 flex h-7 items-center">
                               <button
                                 type="button"
-                                onClick={() => setOpen(false)}
+                                onClick={closeEntry}
                                 className="relative rounded-md bg-white text-gray-400 hover:text-gray-500 focus:ring-2 focus:ring-indigo-500"
                               >
                                 <span className="absolute -inset-2.5" />
