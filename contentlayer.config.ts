@@ -181,9 +181,21 @@ export const CV = defineDocumentType(() => ({
   },
 }))
 
+export const Pages = defineDocumentType(() => ({
+  name: 'Pages',
+  filePathPattern: 'pages/**/*.mdx',
+  contentType: 'mdx',
+  fields: {
+    title: { type: 'string', required: true },
+    summary: { type: 'string' },
+    lastmod: { type: 'date' },
+  },
+  computedFields,
+}))
+
 export default makeSource({
   contentDirPath: 'data',
-  documentTypes: [Blog, Authors, CV],
+  documentTypes: [Blog, Authors, CV, Pages],
   mdx: {
     cwd: process.cwd(),
     remarkPlugins: [

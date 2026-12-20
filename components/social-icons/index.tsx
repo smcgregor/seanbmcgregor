@@ -10,6 +10,7 @@ import {
   Threads,
   Instagram,
 } from './icons'
+import Link from '@/components/Link'
 
 const components = {
   mail: Mail,
@@ -31,23 +32,26 @@ type SocialIconProps = {
 }
 
 const SocialIcon = ({ kind, href, size = 8 }: SocialIconProps) => {
-  if (!href || (kind === 'mail' && !/^mailto:\w+([.-]?\w+)@\w+([.-]?\w+)(.\w{2,3})+$/.test(href)))
+  // The mail icon may point at an internal page (e.g. /contact) instead of a mailto: address.
+  const isInternal = !!href && href.startsWith('/')
+  if (
+    !href ||
+    (kind === 'mail' &&
+      !isInternal &&
+      !/^mailto:\w+([.-]?\w+)@\w+([.-]?\w+)(.\w{2,3})+$/.test(href))
+  )
     return null
 
   const SocialSvg = components[kind]
 
+  // Link opens external and mailto: links in a new tab and routes internal links in place.
   return (
-    <a
-      className="text-sm text-gray-500 transition hover:text-gray-600"
-      target="_blank"
-      rel="noopener noreferrer"
-      href={href}
-    >
+    <Link className="text-sm text-gray-500 transition hover:text-gray-600" href={href}>
       <span className="sr-only">{kind}</span>
       <SocialSvg
         className={`fill-current text-gray-700 hover:text-primary-500 dark:text-gray-200 dark:hover:text-primary-400 h-${size} w-${size}`}
       />
-    </a>
+    </Link>
   )
 }
 
