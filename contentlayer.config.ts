@@ -163,6 +163,7 @@ export const CV = defineDocumentType(() => ({
     authors: { type: 'string' },
     bibtex: { type: 'string' },
     video: { type: 'string' },
+    podcast: { type: 'string' },
     slides: { type: 'string' },
     poster: { type: 'string' },
     demo: { type: 'string' },

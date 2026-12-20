@@ -6,9 +6,9 @@ import { ReactIconInline } from 'components/Icons'
 import { MDXLayoutRenderer } from 'pliny/mdx-components'
 
 function renderActionIcons(entry) {
-  const { demo, bibtex, paper, poster, slides, video } = entry
+  const { demo, bibtex, paper, poster, slides, video, podcast } = entry
 
-  if (!(demo || bibtex || paper || poster || slides || video)) {
+  if (!(demo || bibtex || paper || poster || slides || video || podcast)) {
     return false
   }
 
@@ -30,6 +30,15 @@ function renderActionIcons(entry) {
           <a href={video}>
             <ReactIconInline i="MdOutlineOndemandVideo" color={activeColor}>
               Video
+            </ReactIconInline>
+          </a>
+        ) : (
+          ''
+        )}
+        {podcast ? (
+          <a href={podcast}>
+            <ReactIconInline i="MdPodcasts" color={activeColor}>
+              Listen
             </ReactIconInline>
           </a>
         ) : (

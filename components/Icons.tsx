@@ -49,7 +49,7 @@ import { GiSafetyPin } from 'react-icons/gi'
 import { SiSemanticscholar, SiArxiv } from 'react-icons/si'
 import { HiOutlinePresentationChartBar } from 'react-icons/hi'
 import { LuMousePointerClick } from 'react-icons/lu'
-import { MdOutlineOndemandVideo, MdClose } from 'react-icons/md'
+import { MdOutlineOndemandVideo, MdClose, MdPodcasts } from 'react-icons/md'
 import { createElement } from 'react'
 
 const icons = {
@@ -93,6 +93,7 @@ const icons = {
   SiArxiv: SiArxiv,
   LuMousePointerClick: LuMousePointerClick,
   MdOutlineOndemandVideo: MdOutlineOndemandVideo,
+  MdPodcasts: MdPodcasts,
   FaFacebookSquare: FaFacebookSquare,
   FaChessBishop: FaChessBishop,
   FaPersonBooth: FaPersonBooth,

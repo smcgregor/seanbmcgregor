@@ -33,6 +33,9 @@ export default function AuthorLayout({ children, content, cv }: Props) {
   const presentations = cv
     .filter((entry) => entry.path.includes('Presentations'))
     .sort((a, b) => parseInt(b.year) - parseInt(a.year))
+  const podcasts = cv
+    .filter((entry) => entry.path.includes('Podcasts'))
+    .sort((a, b) => parseInt(b.year) - parseInt(a.year))
   const service = cv
     .filter((entry) => entry.path.includes('Service'))
     .sort((a, b) => parseInt(b.year) - parseInt(a.year))
@@ -103,6 +106,12 @@ export default function AuthorLayout({ children, content, cv }: Props) {
             <ul>
               {presentations.map((entry) => {
                 //return renderCVEntry(entry)
+                return <Entry key={entry.citation} entry={entry}></Entry>
+              })}
+            </ul>
+            <h2>Podcasts</h2>
+            <ul>
+              {podcasts.map((entry) => {
                 return <Entry key={entry.citation} entry={entry}></Entry>
               })}
             </ul>
