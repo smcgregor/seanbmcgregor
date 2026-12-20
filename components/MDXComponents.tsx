@@ -6,10 +6,12 @@ import Image from './Image'
 import CustomLink from './Link'
 import TableWrapper from './TableWrapper'
 import ContactEmail from './ContactEmail'
+import CollapsibleSection from './CollapsibleSection'
 
 export const components: MDXComponents = {
   Image,
   ContactEmail,
+  CollapsibleSection,
   TOCInline,
   a: CustomLink,
   pre: Pre,
