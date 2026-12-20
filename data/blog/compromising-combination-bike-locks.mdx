@@ -1,19 +1,24 @@
 ---
 title: Compromising Combination Bike Locks
 date: 2015-01-18 16:00
-tags: ["Passwords", "User Experience", "Algorithms"]
+tags: ['Passwords', 'User Experience', 'Algorithms']
 icon: FaSortNumericDownAlt
 ---
 
-<a href="/compromising-combination-bike-locks.html">
-  <img alt="A Gigantic Bike lock in Burlington Vermont" src="/static/images/blog/content/burlington_bike_pic.jpg" title="Gigantic Bike Lock" class="img-responsive" />
+<a href="/blog/compromising-combination-bike-locks">
+  <img
+    alt="A Gigantic Bike lock in Burlington Vermont"
+    src="/static/images/blog/content/burlington_bike_pic.jpg"
+    title="Gigantic Bike Lock"
+    class="img-responsive"
+  />
 </a>
 
 A hazard of working in computer security is you see the world through a security-focused lens. Suddenly, mundane tasks transform into interesting intellectual challenges: "That card shuffle did not consume enough entropy!"..."Posting this online will open me up to social engineering!"..."People can learn my bike lock combination through a small number of observations!".
 
 The last one is a constant annoyance, because every time I lock my bicycle I know I am providing the data required to steal my bicycle. Imagine someone reads my "scrambled" combination everyday I leave it at the bike stand. The horror! Even without changing the combination, it is easy to compromise the combo within **14 days**. Let me explain how.
 
-Every time I lock my bicycle lock, I scramble numbers from a *valid* starting combination. Attackers can observe the scrambled numbers each day and build a dataset for inferring the original combo.
+Every time I lock my bicycle lock, I scramble numbers from a _valid_ starting combination. Attackers can observe the scrambled numbers each day and build a dataset for inferring the original combo.
 
 In the table below, I give observations of my hand scrambled bicycle combination. You can solve for my combination using what is called a "[distance metric](http://en.wikipedia.org/wiki/Metric_%28mathematics%29)" and I employed one of the simplest in [my solution](http://jsfiddle.net/wujdr7zp/).
 
