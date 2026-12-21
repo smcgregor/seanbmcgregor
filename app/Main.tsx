@@ -1,7 +1,7 @@
 import Link from '@/components/Link'
 import Tag from '@/components/Tag'
 import siteMetadata from '@/data/siteMetadata'
-import { ReactIconInline } from '@/components/Icons'
+import { ReactIconInline, mdxIcons } from '@/components/Icons'
 import { formatDate } from 'pliny/utils/formatDate'
 import NewsletterForm from 'pliny/ui/NewsletterForm'
 
@@ -19,7 +19,7 @@ export default function Home({ posts }) {
   return (
     <>
       <HeadlineLayout content={mainContent}>
-        <MDXLayoutRenderer code={author.body.code} />
+        <MDXLayoutRenderer code={author.body.code} components={mdxIcons} />
       </HeadlineLayout>
       <div className="divide-y divide-gray-200 dark:divide-gray-700">
         <div className="space-y-2 pb-8 pt-6 md:space-y-5">

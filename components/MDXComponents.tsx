@@ -7,8 +7,10 @@ import CustomLink from './Link'
 import TableWrapper from './TableWrapper'
 import ContactEmail from './ContactEmail'
 import CollapsibleSection from './CollapsibleSection'
+import { mdxIcons } from './Icons'
 
 export const components: MDXComponents = {
+  ...mdxIcons,
   Image,
   ContactEmail,
   CollapsibleSection,

@@ -158,6 +158,11 @@ export function ReactIconInline({
   )
 }
 
+// Handed to the MDX renderer so .mdx files can use these components without
+// importing them. An import inside an .mdx file makes contentlayer bundle all
+// of react-icons into that document's compiled code (about 25 MB per file).
+export const mdxIcons = { ReactIcon, ReactIconInline, ReactIconLi }
+
 export function Facebook(svgProps: SVGProps<SVGSVGElement>) {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" {...svgProps}>

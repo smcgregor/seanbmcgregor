@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { Dialog } from '@headlessui/react'
-import { ReactIconInline } from 'components/Icons'
+import { ReactIconInline, mdxIcons } from 'components/Icons'
 import { MDXLayoutRenderer } from 'pliny/mdx-components'
 
 function renderActionIcons(entry) {
@@ -225,7 +225,10 @@ export default function Entry({ entry, service = false }) {
                                 </dt>
                                 <dd className="mt-1 text-sm text-gray-900 sm:col-span-2 sm:ml-6 sm:mt-0">
                                   <div className="prose space-y-4 xl:col-span-4">
-                                    <MDXLayoutRenderer code={entry.body.code} />
+                                    <MDXLayoutRenderer
+                                      code={entry.body.code}
+                                      components={mdxIcons}
+                                    />
                                   </div>
                                 </dd>
                               </div>
