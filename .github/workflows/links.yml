@@ -3,7 +3,7 @@
 # run's summary.
 #
 # It runs when the content changes and once a week. GitHub starts scheduled runs only from
-# the repository's default branch, so the weekly run begins once this file is on that branch.
+# the repository's default branch, so this file has to be on that branch for the weekly run.
 name: Check external links
 
 on:

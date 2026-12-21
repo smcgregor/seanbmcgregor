@@ -78,9 +78,10 @@ the page match these tags, each written with a `cv-tag-` prefix: `safety`, `ethi
 
 ## Publishing
 
-Pushing to the `test-gh-pages-static` branch publishes the site: the workflow in
-`.github/workflows/deploy.yml` installs, builds, runs `yarn check` and deploys `out/` to
-GitHub Pages. The `main` branch still holds the template the site started from.
+Pushing to the `test-gh-pages-static` branch, the repository's default, publishes the
+site: the workflow in `.github/workflows/deploy.yml` installs, builds, runs `yarn check`
+and deploys `out/` to GitHub Pages. The `main` branch still holds the template the site
+started from.
 
 Three checks guard the site:
 
@@ -89,9 +90,8 @@ Three checks guard the site:
   draft has a page.
 - **The Check workflow** builds and checks pull requests and other branches without
   publishing them.
-- **The external link check** (`yarn check:links`) runs when content changes. A dead link
-  fails that run only, never a deploy. Its weekly schedule starts once the workflow file is
-  on the repository's default branch, because GitHub runs schedules only from there.
+- **The external link check** (`yarn check:links`) runs when content changes and every
+  Monday. A dead link fails that run only, never a deploy.
 
 ## Credit
 
