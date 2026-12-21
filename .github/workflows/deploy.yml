@@ -46,6 +46,9 @@ jobs:
         run: yarn install
       - name: Build project assets
         run: yarn build
+      # Stops the deploy if a page or image is too heavy; see scripts/check-output.mjs.
+      - name: Check the built site
+        run: yarn check
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
