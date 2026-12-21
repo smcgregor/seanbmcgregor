@@ -19,6 +19,22 @@ interface Props {
   cv: CoreContent<CV>[]
 }
 
+// A section of the CV as compact rows. The year is shown once per run of entries that share it.
+function entryList(entries: CoreContent<CV>[], service = false) {
+  return (
+    <ul className="not-prose">
+      {entries.map((entry, i) => (
+        <Entry
+          key={entry.path}
+          entry={entry}
+          service={service}
+          showYear={i === 0 || entry.year !== entries[i - 1].year}
+        />
+      ))}
+    </ul>
+  )
+}
+
 export default function AuthorLayout({ children, content, cv }: Props) {
   const { name, avatar, occupation, company, twitter, linkedin, github, about } = content
 
@@ -86,42 +102,17 @@ export default function AuthorLayout({ children, content, cv }: Props) {
               <ReactIconInline size={25} i="FaStar" /> = A particular career highlight.
             </p>
             <h2>Papers</h2>
-            <ul>
-              {papers.map((entry) => {
-                return <Entry key={entry.citation} entry={entry}></Entry>
-              })}
-            </ul>
+            {entryList(papers)}
             <h2>Book Chapters</h2>
-            <ul>
-              {chapters.map((entry) => {
-                return <Entry key={entry.citation} entry={entry}></Entry>
-              })}
-            </ul>
+            {entryList(chapters)}
             <h2>Posters without Accompanying Presentations or Papers</h2>
-            <ul>
-              {posters.map((entry) => {
-                return <Entry key={entry.citation} entry={entry}></Entry>
-              })}
-            </ul>
+            {entryList(posters)}
             <h2>Presentations without Accompanying Papers</h2>
-            <ul>
-              {presentations.map((entry) => {
-                //return renderCVEntry(entry)
-                return <Entry key={entry.citation} entry={entry}></Entry>
-              })}
-            </ul>
+            {entryList(presentations)}
             <h2>Podcasts</h2>
-            <ul>
-              {podcasts.map((entry) => {
-                return <Entry key={entry.citation} entry={entry}></Entry>
-              })}
-            </ul>
+            {entryList(podcasts)}
             <h2>Service</h2>
-            <ul>
-              {service.map((entry) => {
-                return <Entry key={entry.title} entry={entry} service={true}></Entry>
-              })}
-            </ul>
+            {entryList(service, true)}
           </div>
         </div>
       </div>

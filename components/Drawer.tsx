@@ -77,6 +77,64 @@ function renderActionIcons(entry) {
   )
 }
 
+// Links shown directly in a CV row, in this order.
+const ROW_LINKS = [
+  ['paper', 'Paper'],
+  ['slides', 'Slides'],
+  ['video', 'Video'],
+  ['podcast', 'Listen'],
+  ['poster', 'Poster'],
+  ['demo', 'Demo'],
+]
+
+// How the site's owner appears in author lists.
+const OWN_NAME = /McGregor, S\.(?: ?B\.)?|Sean (?:B\. )?McGregor/
+// Author lists longer than this are shortened in a CV row; the drawer shows them in full.
+const PEOPLE_LIMIT = 150
+
+// Shorten a long author list to its first names, keeping the owner's name visible.
+function shortenPeople(people) {
+  if (people.length <= PEOPLE_LIMIT) {
+    return people
+  }
+  // Cut between names: "Last, F., Last, F." lists break after an initial, others at a comma.
+  const apaStyle = /\.,\s/.test(people)
+  let cut = 0
+  for (const match of people.matchAll(apaStyle ? /\.,\s/g : /,\s/g)) {
+    const end = match.index + (apaStyle ? 1 : 0)
+    if (end > PEOPLE_LIMIT) {
+      break
+    }
+    cut = end
+  }
+  if (!cut) {
+    return people
+  }
+  const head = people.slice(0, cut)
+  const own = people.match(OWN_NAME)
+  if (!own || own.index < cut) {
+    return `${head}, …`
+  }
+  const isLast = !/[a-z]/i.test(people.slice(own.index + own[0].length))
+  return `${head}, … ${own[0]}${isLast ? '' : ', …'}`
+}
+
+// An author list with the owner's name in bold.
+function renderPeople(people) {
+  const text = shortenPeople(people)
+  const own = text.match(OWN_NAME)
+  if (!own) {
+    return text
+  }
+  return (
+    <>
+      {text.slice(0, own.index)}
+      <strong className="font-semibold text-gray-900 dark:text-gray-200">{own[0]}</strong>
+      {text.slice(own.index + own[0].length)}
+    </>
+  )
+}
+
 function tableRow(title, val) {
   if (!val) {
     return <></>
@@ -112,7 +170,8 @@ function currentAnchor() {
   }
 }
 
-export default function Entry({ entry, service = false }) {
+// One row of the CV. `showYear` is false for an entry that follows another from the same year.
+export default function Entry({ entry, service = false, showYear = true }) {
   const [open, setOpen] = useState(false)
   // True when the anchor's history entry was added by clicking this item,
   // so that closing the drawer can simply step back to the entry before it.
@@ -139,7 +198,7 @@ export default function Entry({ entry, service = false }) {
     }
   }, [anchor])
 
-  const { title, citation, venue, draft, year, authors, highlight } = entry
+  const { title, venue, draft, year, authors, highlight } = entry
 
   if (draft) {
     return <></>
@@ -168,17 +227,56 @@ export default function Entry({ entry, service = false }) {
     }
   }
 
-  const cite = service ? year + ':  ' + title : citation
+  const links = ROW_LINKS.filter(([field]) => entry[field])
 
   return (
-    <li id={anchor} className="w-full">
-      <button
-        onClick={openEntry}
-        className="zoom flex w-full rounded bg-transparent px-4 py-2 text-left font-bold text-pink-500 hover:bg-gray-500 hover:bg-opacity-20 hover:text-pink-400"
+    <li
+      id={anchor}
+      className={`flex gap-x-4 py-2.5 ${
+        showYear ? 'border-t border-gray-200 pt-4 first:border-t-0 dark:border-gray-800' : ''
+      }`}
+    >
+      <div
+        className={`shrink-0 pt-0.5 text-sm tabular-nums text-gray-500 dark:text-gray-400 ${
+          service ? 'w-24' : 'w-10'
+        }`}
       >
-        {highlight ? <ReactIconInline size={25} i="FaStar" /> : <></>}
-        {cite}
-      </button>
+        {showYear ? year : ''}
+      </div>
+      <div className="min-w-0 flex-1">
+        <button
+          onClick={openEntry}
+          className="zoom text-left font-medium leading-snug text-gray-900 hover:text-primary-500 dark:text-gray-100 dark:hover:text-primary-400"
+        >
+          {highlight ? (
+            <ReactIconInline size={16} i="FaStar" className="mb-1 mr-1.5 inline" />
+          ) : null}
+          {title}
+        </button>
+        {authors ? (
+          <p className="text-sm leading-snug text-gray-600 dark:text-gray-400" title={authors}>
+            {renderPeople(authors)}
+          </p>
+        ) : null}
+        {venue ? (
+          <p className="text-sm italic leading-snug text-gray-500 dark:text-gray-400">{venue}</p>
+        ) : null}
+        {links.length > 0 ? (
+          <p className="mt-1 flex flex-wrap gap-x-4 text-sm font-medium">
+            {links.map(([field, label]) => (
+              <a
+                key={field}
+                href={entry[field]}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-primary-500 hover:text-primary-600 dark:hover:text-primary-400"
+              >
+                {label}
+              </a>
+            ))}
+          </p>
+        ) : null}
+      </div>
       <Dialog open={open} onClose={closeEntry} className="relative z-10">
         <div className="fixed inset-0" />
 
