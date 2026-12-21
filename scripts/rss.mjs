@@ -7,15 +7,20 @@ import tagData from '../app/tag-data.json' assert { type: 'json' }
 import { allBlogs } from '../.contentlayer/generated/index.mjs'
 import { sortPosts } from 'pliny/utils/contentlayer.js'
 
+// The site is a static export (output: 'export' in next.config.js) and this
+// script runs after `next build`, so the feeds go straight into the export
+// folder. Files added to public/ at this point are too late to be deployed.
+const outputFolder = 'out'
+
 const generateRssItem = (config, post) => `
   <item>
     <guid>${config.siteUrl}/blog/${post.slug}</guid>
     <title>${escape(post.title)}</title>
     <link>${config.siteUrl}/blog/${post.slug}</link>
-    ${post.summary && `<description>${escape(post.summary)}</description>`}
+    ${post.summary ? `<description>${escape(post.summary)}</description>` : ''}
     <pubDate>${new Date(post.date).toUTCString()}</pubDate>
     <author>${config.email} (${config.author})</author>
-    ${post.tags && post.tags.map((t) => `<category>${t}</category>`).join('')}
+    ${post.tags ? post.tags.map((t) => `<category>${escape(t)}</category>`).join('') : ''}
   </item>
 `
 
@@ -36,23 +41,27 @@ const generateRss = (config, posts, page = 'feed.xml') => `
 `
 
 async function generateRSS(config, allBlogs, page = 'feed.xml') {
-  const publishPosts = allBlogs.filter((post) => post.draft !== true)
-  // RSS for blog post
-  if (publishPosts.length > 0) {
-    const rss = generateRss(config, sortPosts(publishPosts))
-    writeFileSync(`./public/${page}`, rss)
+  const publishPosts = sortPosts(allBlogs.filter((post) => post.draft !== true))
+  if (publishPosts.length === 0) {
+    return
   }
 
-  if (publishPosts.length > 0) {
-    for (const tag of Object.keys(tagData)) {
-      const filteredPosts = allBlogs.filter((post) =>
-        post.tags.map((t) => slug(t)).includes(tag)
-      )
-      const rss = generateRss(config, filteredPosts, `tags/${tag}/${page}`)
-      const rssPath = path.join('public', 'tags', tag)
-      mkdirSync(rssPath, { recursive: true })
-      writeFileSync(path.join(rssPath, page), rss)
+  // RSS for all blog posts
+  mkdirSync(outputFolder, { recursive: true })
+  writeFileSync(path.join(outputFolder, page), generateRss(config, publishPosts))
+
+  // RSS for each tag
+  for (const tag of Object.keys(tagData)) {
+    const filteredPosts = publishPosts.filter((post) => post.tags.map((t) => slug(t)).includes(tag))
+    if (filteredPosts.length === 0) {
+      continue
     }
+    const rssPath = path.join(outputFolder, 'tags', tag)
+    mkdirSync(rssPath, { recursive: true })
+    writeFileSync(
+      path.join(rssPath, page),
+      generateRss(config, filteredPosts, `tags/${tag}/${page}`)
+    )
   }
 }
 
