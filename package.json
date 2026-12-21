@@ -1,6 +1,5 @@
 {
-  "name": "tailwind-nextjs-starter-blog",
-  "version": "2.2.0",
+  "name": "seanbmcgregor.com",
   "private": true,
   "scripts": {
     "start": "next dev",
