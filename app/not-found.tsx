@@ -42,6 +42,11 @@ export default function NotFound() {
     redirect(pathname.replace('/tag/', '/tags/').replace('.html', ''))
   }
 
+  // The blog index used to be split across /blog/page/2 and so on.
+  if (pathname.startsWith('/blog/page/')) {
+    redirect('/blog')
+  }
+
   if (pathname.startsWith('/archives.html')) {
     redirect('/blog')
   }
