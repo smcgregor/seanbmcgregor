@@ -1,0 +1,32 @@
+# Builds and checks the site without publishing it: for pull requests, and for pushes to
+# any branch other than the one that deploys (the deploy workflow checks that one).
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches-ignore: ['test-gh-pages-static']
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Build and check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          # The build needs Node 20; see deploy.yml.
+          node-version: 20
+          cache: yarn
+      - name: Install dependencies
+        run: yarn install --immutable
+      # The build lints and type-checks as well.
+      - name: Build
+        run: yarn build
+      - name: Check the built site
+        run: yarn check
