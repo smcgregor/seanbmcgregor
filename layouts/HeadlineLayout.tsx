@@ -3,6 +3,7 @@ import Link from '@/components/Link'
 import type { Authors } from 'contentlayer/generated'
 import SocialIcon from '@/components/social-icons'
 import Image from '@/components/Image'
+import { optimizedImage } from 'lib/images'
 
 interface Props {
   children: ReactNode
@@ -19,7 +20,7 @@ export default function HeadlineLayout({ children, content }: Props) {
           <div className="flex flex-col items-center space-x-2 pt-8">
             {avatar && (
               <Image
-                src={avatar}
+                src={optimizedImage(avatar)}
                 alt="avatar"
                 width={192}
                 height={192}

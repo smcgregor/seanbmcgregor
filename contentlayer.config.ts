@@ -40,6 +40,31 @@ const icon = fromHtmlIsomorphic(
   { fragment: true }
 )
 
+/**
+ * Blog posts include images as raw <img> tags. MDX does not pass literal JSX tags through
+ * the components map, so rename them to <PostImage> (components/PostImage.tsx), which shows
+ * an optimized copy of the image and links it to the full-size original.
+ */
+function remarkPostImages() {
+  return (tree, file) => {
+    if (!file.data.rawDocumentData?.sourceFilePath?.startsWith('blog/')) {
+      return
+    }
+    const walk = (node, insideLink) => {
+      const isJsx = node.type === 'mdxJsxFlowElement' || node.type === 'mdxJsxTextElement'
+      if (isJsx && node.name === 'img') {
+        node.name = 'PostImage'
+        if (insideLink) {
+          node.attributes.push({ type: 'mdxJsxAttribute', name: 'noZoom', value: null })
+        }
+      }
+      const isLink = node.type === 'link' || (isJsx && node.name === 'a')
+      node.children?.forEach((child) => walk(child, insideLink || isLink))
+    }
+    walk(tree, false)
+  }
+}
+
 const computedFields: ComputedFields = {
   readingTime: { type: 'json', resolve: (doc) => readingTime(doc.body.raw) },
   slug: {
@@ -205,6 +230,7 @@ export default makeSource({
       remarkCodeTitles,
       remarkMath,
       remarkImgToJsx,
+      remarkPostImages,
       remarkAlert,
     ],
     rehypePlugins: [

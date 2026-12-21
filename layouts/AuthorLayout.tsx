@@ -5,6 +5,7 @@ import { MDXLayoutRenderer } from 'pliny/mdx-components'
 import SocialIcon from '@/components/social-icons'
 import { formatDate } from 'pliny/utils/formatDate'
 import Image from '@/components/Image'
+import { optimizedImage } from 'lib/images'
 import Link from '@/components/Link'
 import Tag from '@/components/Tag'
 import Entry from '@/components/Drawer'
@@ -47,7 +48,7 @@ export default function AuthorLayout({ children, content, cv }: Props) {
           <div className="flex flex-col items-center space-x-2 pt-8">
             {avatar && (
               <Image
-                src={avatar}
+                src={optimizedImage(avatar)}
                 alt="avatar"
                 width={192}
                 height={192}

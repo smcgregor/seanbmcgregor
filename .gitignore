@@ -28,6 +28,9 @@ public/sitemap.xml
 # search
 /public/search.json
 
+# optimized image copies (scripts/optimize-images.mjs)
+/public/static/optimized/
+
 # misc
 .DS_Store
 

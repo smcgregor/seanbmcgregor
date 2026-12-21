@@ -16,7 +16,7 @@ module.exports = () => {
     basePath: "",
     pageExtensions: ['ts', 'tsx', 'js', 'jsx', 'md', 'mdx'],
     eslint: {
-      dirs: ['app', 'components', 'layouts', 'scripts'],
+      dirs: ['app', 'components', 'layouts', 'lib', 'scripts'],
     },
     images: {
       unoptimized: true,

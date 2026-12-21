@@ -63,6 +63,18 @@ input:-webkit-autofill:focus {
   cursor: zoom-in;
 }
 
+/* Post images sit inside a link to the full-size file (components/PostImage.tsx).
+   Keep the spacing they had as direct children of a figure. */
+.prose figure > a.zoom > img {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+/* Links that posts already make to a full-size image file get the magnifier too. */
+.prose a[href^='/static/images/'] {
+  cursor: zoom-in;
+}
+
 figcaption {
   background-color:#505050;
   font-style: italic;

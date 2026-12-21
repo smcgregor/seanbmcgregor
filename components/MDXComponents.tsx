@@ -8,10 +8,12 @@ import TableWrapper from './TableWrapper'
 import ContactEmail from './ContactEmail'
 import CollapsibleSection from './CollapsibleSection'
 import { mdxIcons } from './Icons'
+import PostImage from './PostImage'
 
 export const components: MDXComponents = {
   ...mdxIcons,
   Image,
+  PostImage,
   ContactEmail,
   CollapsibleSection,
   TOCInline,
