@@ -13,6 +13,7 @@ import PostBanner from '@/layouts/PostBanner'
 import { Metadata } from 'next'
 import siteMetadata from '@/data/siteMetadata'
 import { notFound } from 'next/navigation'
+import { postCard } from 'lib/images'
 
 const defaultLayout = 'PostLayout'
 const layouts = {
@@ -40,8 +41,12 @@ export async function generateMetadata({
   const publishedAt = new Date(post.date).toISOString()
   const modifiedAt = new Date(post.lastmod || post.date).toISOString()
   const authors = authorDetails.map((author) => author.name)
+  // Prefer the card made from the post's lead image (scripts/optimize-images.mjs).
+  const card = postCard(post.slug)
   let imageList = [siteMetadata.socialBanner]
-  if (post.images) {
+  if (card) {
+    imageList = [card]
+  } else if (post.images) {
     imageList = typeof post.images === 'string' ? [post.images] : post.images
   }
   const ogImages = imageList.map((img) => {

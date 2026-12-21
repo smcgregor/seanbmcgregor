@@ -9,7 +9,7 @@ const siteMetadata = {
   siteUrl: 'https://seanbmcgregor.com',
   siteRepo: 'https://github.com/smcgregor/seanbmcgregor',
   siteLogo: '/static/images/logo.png',
-  socialBanner: '/static/images/twitter-card.png',
+  socialBanner: '/static/images/social-card.png',
   mastodon: 'https://mastodon.social/@smcgregor',
   email: 'contact2027@seanbmcgregor.com',
   github: 'https://github.com/smcgregor',

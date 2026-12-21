@@ -1,4 +1,4 @@
-import { existsSync } from 'fs'
+import { existsSync, readFileSync } from 'fs'
 import path from 'path'
 
 /**
@@ -13,4 +13,22 @@ export function optimizedImage(src: string): string {
   }
   const copy = '/static/optimized/' + src.slice('/static/'.length) + '.webp'
   return existsSync(path.join(process.cwd(), 'public', copy)) ? copy : src
+}
+
+let cards: Record<string, string> | undefined
+
+/**
+ * The social card scripts/optimize-images.mjs made from a blog post's lead image, if it
+ * made one: a 1200x630 JPEG to use as the post's og:image.
+ */
+export function postCard(slug: string): string | undefined {
+  if (!cards) {
+    try {
+      const file = path.join(process.cwd(), 'public', 'static', 'optimized', 'cards.json')
+      cards = JSON.parse(readFileSync(file, 'utf8')) as Record<string, string>
+    } catch {
+      cards = {}
+    }
+  }
+  return cards[slug]
 }
