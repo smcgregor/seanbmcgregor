@@ -1,0 +1,35 @@
+# Checks the links to other sites in the content; see scripts/check-links.mjs. A dead link
+# fails this run and nothing else, so it never holds up a deploy. The report is in the
+# run's summary.
+#
+# It runs when the content changes and once a week. GitHub starts scheduled runs only from
+# the repository's default branch, so the weekly run begins once this file is on that branch.
+name: Check external links
+
+on:
+  schedule:
+    # Mondays at 06:17 UTC.
+    - cron: '17 6 * * 1'
+  push:
+    branches: ['test-gh-pages-static']
+    paths: ['data/**', 'scripts/check-links.mjs', '.github/workflows/links.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    name: Check external links
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 20
+      # The script uses nothing outside Node, so there is nothing to install.
+      - name: Check links
+        run: node ./scripts/check-links.mjs

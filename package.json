@@ -9,7 +9,8 @@
     "analyze": "cross-env ANALYZE=true next build",
     "lint": "next lint --dir app --dir components --dir layouts --dir lib --dir scripts",
     "lint:fix": "next lint --fix --dir app --dir components --dir layouts --dir lib --dir scripts",
-    "check": "node ./scripts/check-output.mjs"
+    "check": "node ./scripts/check-output.mjs",
+    "check:links": "node ./scripts/check-links.mjs"
   },
   "dependencies": {
     "@headlessui/react": "^1.7.19",
