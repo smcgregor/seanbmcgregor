@@ -3,6 +3,7 @@ import Link from '@/components/Link'
 import type { Authors } from 'contentlayer/generated'
 import SocialIcon from '@/components/social-icons'
 import Image from '@/components/Image'
+import siteMetadata from '@/data/siteMetadata'
 import { optimizedImage } from 'lib/images'
 
 interface Props {
@@ -34,6 +35,7 @@ export default function HeadlineLayout({ children, content }: Props) {
               <SocialIcon kind="mail" href="/contact" />
               <SocialIcon kind="github" href={github} />
               <SocialIcon kind="linkedin" href={linkedin} />
+              <SocialIcon kind="scholar" href={siteMetadata.scholar} />
               <SocialIcon kind="twitter" href={twitter} />
             </div>
           </div>

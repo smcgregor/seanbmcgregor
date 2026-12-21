@@ -9,6 +9,8 @@ import {
   Mastodon,
   Threads,
   Instagram,
+  Scholar,
+  Rss,
 } from './icons'
 import Link from '@/components/Link'
 
@@ -23,6 +25,8 @@ const components = {
   mastodon: Mastodon,
   threads: Threads,
   instagram: Instagram,
+  scholar: Scholar,
+  rss: Rss,
 }
 
 type SocialIconProps = {

@@ -78,6 +78,7 @@ export default function AuthorLayout({ children, content, cv }: Props) {
               <SocialIcon kind="mail" href="/contact" />
               <SocialIcon kind="github" href={github} />
               <SocialIcon kind="linkedin" href={linkedin} />
+              <SocialIcon kind="scholar" href={siteMetadata.scholar} />
               <SocialIcon kind="twitter" href={twitter} />
             </div>
           </div>
