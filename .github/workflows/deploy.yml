@@ -44,8 +44,10 @@ jobs:
           # If only source files changed, start from an earlier cache.
           restore-keys: |
             ${{ runner.os }}-nextjs-${{ hashFiles('**/yarn.lock') }}-
+      # --immutable fails the build if yarn.lock does not match package.json, instead of
+      # quietly installing something other than what was tested.
       - name: Install dependencies
-        run: yarn install
+        run: yarn install --immutable
       - name: Build project assets
         run: yarn build
       # Stops the deploy if a page is too heavy, a link inside the site is broken, the
