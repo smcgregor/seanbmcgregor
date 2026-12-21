@@ -80,9 +80,11 @@ export async function generateMetadata({
 }
 
 export const generateStaticParams = async () => {
-  const paths = allBlogs.map((p) => ({ slug: p.slug.split('/') }))
+  // A draft gets no page in a production build. `next dev` still serves it.
+  const posts =
+    process.env.NODE_ENV === 'production' ? allBlogs.filter((post) => !post.draft) : allBlogs
 
-  return paths
+  return posts.map((post) => ({ slug: post.slug.split('/') }))
 }
 
 export default async function Page({ params }: { params: { slug: string[] } }) {
