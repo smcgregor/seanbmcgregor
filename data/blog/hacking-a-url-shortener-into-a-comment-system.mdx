@@ -9,7 +9,7 @@ Static HTML generators are fun to play with, but they (obviously) suffer from a 
 
 After five hours of dealing with eccentricities of various URL shorteners, I can say: **don't try this.**
 
-While I solved all the design issues, the providers of link shortening services have a lot of unexpected behavior whose circumvention will break your hackometer. For example, while some link shorteners will allow cross-domain requests for creating a shortened link, they don't allow cross domain requests to de-reference the shortened URL. You can circumvent this by using a service called [LongURL](http://longurl.org/), which won't block cross-origin requests. However, the service is unreliable. For example, [this](http://is.gd/496ffb7b1e29c9ba8a722a3cd38e6) URL points to my blog and the LongURL service failed to dereference it until ~30 minutes had passed.
+While I solved all the design issues, the providers of link shortening services have a lot of unexpected behavior whose circumvention will break your hackometer. For example, while some link shorteners will allow cross-domain requests for creating a shortened link, they don't allow cross domain requests to de-reference the shortened URL. You can circumvent this by using a service called [LongURL](https://web.archive.org/web/20140704114843/http://longurl.org/), which won't block cross-origin requests. However, the service is unreliable. For example, [this](http://is.gd/496ffb7b1e29c9ba8a722a3cd38e6) URL points to my blog and the LongURL service failed to dereference it until ~30 minutes had passed.
 
 Given these implementation issues, I am going to conclude that someone (botnet?) has tried to use the "link shortener datastore" before which forced providers to create a web of authentication or breakage.
 
