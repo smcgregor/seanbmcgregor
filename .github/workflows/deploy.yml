@@ -46,7 +46,8 @@ jobs:
         run: yarn install
       - name: Build project assets
         run: yarn build
-      # Stops the deploy if a page or image is too heavy; see scripts/check-output.mjs.
+      # Stops the deploy if a page is too heavy, a link inside the site is broken, the
+      # sitemap or feed is wrong, or a draft has a page; see scripts/check-output.mjs.
       - name: Check the built site
         run: yarn check
       - name: Upload artifact
