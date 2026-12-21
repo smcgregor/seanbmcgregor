@@ -8,7 +8,7 @@ import Image from '@/components/Image'
 import { optimizedImage } from 'lib/images'
 import Link from '@/components/Link'
 import Tag from '@/components/Tag'
-import Entry from '@/components/Drawer'
+import CVSections from '@/components/CVSections'
 
 import { ReactIconLi, ReactIconInline } from 'components/Icons'
 import siteMetadata from '@/data/siteMetadata'
@@ -16,23 +16,7 @@ import siteMetadata from '@/data/siteMetadata'
 interface Props {
   children: ReactNode
   content: Omit<Authors, '_id' | '_raw' | 'body'>
-  cv: CoreContent<CV>[]
-}
-
-// A section of the CV as compact rows. The year is shown once per run of entries that share it.
-function entryList(entries: CoreContent<CV>[], service = false) {
-  return (
-    <ul className="not-prose">
-      {entries.map((entry, i) => (
-        <Entry
-          key={entry.path}
-          entry={entry}
-          service={service}
-          showYear={i === 0 || entry.year !== entries[i - 1].year}
-        />
-      ))}
-    </ul>
-  )
+  cv: CV[]
 }
 
 export default function AuthorLayout({ children, content, cv }: Props) {
@@ -102,18 +86,19 @@ export default function AuthorLayout({ children, content, cv }: Props) {
             <p>
               <ReactIconInline size={25} i="FaStar" /> = A particular career highlight.
             </p>
-            <h2>Papers</h2>
-            {entryList(papers)}
-            <h2>Book Chapters</h2>
-            {entryList(chapters)}
-            <h2>Posters without Accompanying Presentations or Papers</h2>
-            {entryList(posters)}
-            <h2>Presentations without Accompanying Papers</h2>
-            {entryList(presentations)}
-            <h2>Podcasts</h2>
-            {entryList(podcasts)}
-            <h2>Service</h2>
-            {entryList(service, true)}
+            <CVSections
+              sections={[
+                { title: 'Papers', entries: papers },
+                { title: 'Book Chapters', entries: chapters },
+                {
+                  title: 'Posters without Accompanying Presentations or Papers',
+                  entries: posters,
+                },
+                { title: 'Presentations without Accompanying Papers', entries: presentations },
+                { title: 'Podcasts', entries: podcasts },
+                { title: 'Service', entries: service, service: true },
+              ]}
+            />
           </div>
         </div>
       </div>

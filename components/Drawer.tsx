@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Dialog } from '@headlessui/react'
 import { ReactIconInline, mdxIcons } from 'components/Icons'
 import { MDXLayoutRenderer } from 'pliny/mdx-components'
+import { formatBibtex } from 'lib/bibtex'
 
 function renderActionIcons(entry) {
   const { demo, bibtex, paper, poster, slides, video, podcast } = entry
@@ -135,6 +136,32 @@ function renderPeople(people) {
   )
 }
 
+// A button that copies an entry's BibTeX record.
+function CopyBibtex({ record, className }) {
+  const [copied, setCopied] = useState(false)
+  const timer = useRef<ReturnType<typeof setTimeout>>()
+
+  useEffect(() => () => clearTimeout(timer.current), [])
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(formatBibtex(record))
+    } catch {
+      // The browser refused access to the clipboard. The entry's panel shows the record.
+      return
+    }
+    setCopied(true)
+    clearTimeout(timer.current)
+    timer.current = setTimeout(() => setCopied(false), 2000)
+  }
+
+  return (
+    <button type="button" onClick={copy} className={className}>
+      <span aria-live="polite">{copied ? 'Copied' : 'Copy BibTeX'}</span>
+    </button>
+  )
+}
+
 function tableRow(title, val) {
   if (!val) {
     return <></>
@@ -198,7 +225,7 @@ export default function Entry({ entry, service = false, showYear = true }) {
     }
   }, [anchor])
 
-  const { title, venue, draft, year, authors, highlight } = entry
+  const { title, venue, draft, year, authors, highlight, bibtex } = entry
 
   if (draft) {
     return <></>
@@ -261,7 +288,7 @@ export default function Entry({ entry, service = false, showYear = true }) {
         {venue ? (
           <p className="text-sm italic leading-snug text-gray-500 dark:text-gray-400">{venue}</p>
         ) : null}
-        {links.length > 0 ? (
+        {links.length > 0 || bibtex ? (
           <p className="mt-1 flex flex-wrap gap-x-4 text-sm font-medium">
             {links.map(([field, label]) => (
               <a
@@ -274,6 +301,12 @@ export default function Entry({ entry, service = false, showYear = true }) {
                 {label}
               </a>
             ))}
+            {bibtex ? (
+              <CopyBibtex
+                record={bibtex}
+                className="text-gray-500 hover:text-primary-500 dark:text-gray-400 dark:hover:text-primary-400"
+              />
+            ) : null}
           </p>
         ) : null}
       </div>
@@ -331,6 +364,20 @@ export default function Entry({ entry, service = false, showYear = true }) {
                                 </dd>
                               </div>
                               {tableRow('Citation', entry.citation)}
+                              {bibtex
+                                ? tableRow(
+                                    'BibTeX',
+                                    <>
+                                      <pre className="whitespace-pre-wrap break-words rounded bg-gray-100 p-3 text-xs">
+                                        {formatBibtex(bibtex)}
+                                      </pre>
+                                      <CopyBibtex
+                                        record={bibtex}
+                                        className="mt-2 font-medium text-primary-600 hover:text-primary-700"
+                                      />
+                                    </>
+                                  )
+                                : null}
                             </dl>
                           </div>
                         </div>
